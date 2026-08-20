@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import QRCode from 'react-qr-code';
-import { OtpInput } from '@/app/auth/components/otp-input';
+import { useState } from "react";
+import QRCode from "react-qr-code";
+import { OtpInput } from "@/app/auth/components/otp-input";
 
 type TwoFactorSetupProps = {
   totpUri: string;
@@ -20,21 +20,23 @@ export function TwoFactorSetup({
   onCancel,
 }: TwoFactorSetupProps) {
   const [codesAcknowledged, setCodesAcknowledged] = useState(false);
-  const [verificationCode, setVerificationCode] = useState('');
-  const [copyFeedback, setCopyFeedback] = useState<'secret' | 'codes' | null>(null);
+  const [verificationCode, setVerificationCode] = useState("");
+  const [copyFeedback, setCopyFeedback] = useState<"secret" | "codes" | null>(
+    null,
+  );
 
   const isVerificationComplete = verificationCode.length === 6;
   const canComplete = codesAcknowledged && isVerificationComplete;
 
   async function handleCopySecret() {
     await navigator.clipboard.writeText(secretKey);
-    setCopyFeedback('secret');
+    setCopyFeedback("secret");
     setTimeout(() => setCopyFeedback(null), 2000);
   }
 
   async function handleCopyCodes() {
-    await navigator.clipboard.writeText(backupCodes.join('\n'));
-    setCopyFeedback('codes');
+    await navigator.clipboard.writeText(backupCodes.join("\n"));
+    setCopyFeedback("codes");
     setTimeout(() => setCopyFeedback(null), 2000);
   }
 
@@ -42,19 +44,19 @@ export function TwoFactorSetup({
     <section className="rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
       <div className="border-b border-zinc-200 px-6 py-5 dark:border-zinc-800">
         <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-          Configura la autenticación en dos pasos
+          Setup two-factor authentication
         </h2>
         <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          Escanea el código QR con tu app de autenticación, guarda los códigos
-          de respaldo y verifica que todo funciona con un código de tu app.
+          Scan the QR code with your authenticator app, save the backup codes,
+          and verify everything works with a code from your app.
         </p>
       </div>
 
       <div className="space-y-8 p-6">
         <SetupStep
           step={1}
-          title="Escanea el código QR"
-          description="Abre Google Authenticator, Authy u otra app compatible y escanea este código."
+          title="Scan the QR code"
+          description="Open Google Authenticator, Authy, or another compatible app and scan this code."
         >
           <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
             <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-700 dark:bg-zinc-900">
@@ -68,10 +70,10 @@ export function TwoFactorSetup({
 
             <div className="w-full max-w-sm space-y-3">
               <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                ¿No puedes escanear?
+                {`Can't scan?`}
               </p>
               <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                Introduce esta clave manualmente en tu app de autenticación:
+                Enter this key manually in your authenticator app:
               </p>
               <div className="flex items-center gap-2">
                 <code className="flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5 font-mono text-sm tracking-wider text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50">
@@ -82,7 +84,7 @@ export function TwoFactorSetup({
                   onClick={handleCopySecret}
                   className="shrink-0 rounded-lg border border-zinc-300 px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
                 >
-                  {copyFeedback === 'secret' ? 'Copiado' : 'Copiar'}
+                  {copyFeedback === "secret" ? "Copied" : "Copy"}
                 </button>
               </div>
             </div>
@@ -91,15 +93,15 @@ export function TwoFactorSetup({
 
         <SetupStep
           step={2}
-          title="Guarda tus códigos de respaldo"
-          description="Si pierdes acceso a tu app de autenticación, podrás usar uno de estos códigos para iniciar sesión. Cada código solo funciona una vez."
+          title="Save your backup codes"
+          description="If you lose access to your authenticator app, you can use one of these codes to log in. Each code works only once."
         >
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-950/30">
             <div className="flex gap-3">
               <WarningIcon />
               <p className="text-sm text-amber-900 dark:text-amber-200">
-                Descarga o copia estos códigos ahora. No podrás verlos de nuevo
-                después de completar la configuración.
+                Save or copy these codes now. You will not see them again after
+                completing the setup.
               </p>
             </div>
           </div>
@@ -120,7 +122,7 @@ export function TwoFactorSetup({
             onClick={handleCopyCodes}
             className="mt-4 h-10 rounded-lg border border-zinc-300 px-4 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
           >
-            {copyFeedback === 'codes' ? 'Códigos copiados' : 'Copiar todos los códigos'}
+            {copyFeedback === "codes" ? "Copied" : "Copy all codes"}
           </button>
 
           <label className="mt-5 flex cursor-pointer items-start gap-3">
@@ -131,15 +133,15 @@ export function TwoFactorSetup({
               className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900/20 dark:border-zinc-600 dark:bg-zinc-900"
             />
             <span className="text-sm text-zinc-600 dark:text-zinc-400">
-              He guardado mis códigos de respaldo en un lugar seguro.
+              I have saved my backup codes in a secure place.
             </span>
           </label>
         </SetupStep>
 
         <SetupStep
           step={3}
-          title="Verifica el código"
-          description="Introduce el código de 6 caracteres que muestra tu app de autenticación para confirmar que la configuración es correcta."
+          title="Verify the code"
+          description="Enter the 6-character code from your authenticator app to confirm setup."
         >
           <div className="max-w-sm">
             <OtpInput
@@ -149,8 +151,8 @@ export function TwoFactorSetup({
               onChange={setVerificationCode}
             />
             <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
-              El código cambia cada 30 segundos. Usa el que aparece ahora en tu
-              app.
+              The code changes every 30 seconds. Use the one that appears now in
+              your app.
             </p>
           </div>
         </SetupStep>
@@ -170,7 +172,7 @@ export function TwoFactorSetup({
           disabled={!canComplete}
           className="h-11 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
         >
-          Completar configuración
+          Complete setup
         </button>
       </div>
     </section>

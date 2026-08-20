@@ -1,8 +1,8 @@
-import { UserEmailInformation } from '../components/user-email-information';
-import { TwoFactorSettings } from './components/two-factor-settings';
+import { UserEmailInformation } from "../components/user-email-information";
+import { TwoFactorSettings } from "./components/two-factor-settings";
 
 export const metadata = {
-  title: 'Seguridad — Dashboard',
+  title: "Security — Dashboard",
 };
 
 export default function SecurityPage() {
@@ -12,11 +12,11 @@ export default function SecurityPage() {
         <div className="flex items-start justify-between gap-8">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Seguridad
+              Security
             </h1>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Gestiona la autenticación en dos pasos y otras opciones de
-              protección de tu cuenta.
+              Manage two-factor authentication and other account protection
+              options.
             </p>
           </div>
 

@@ -2,17 +2,18 @@ import { AuthCard, AuthLink } from "../components/auth-card";
 import { RegisterForm } from "./register-form";
 
 export const metadata = {
-  title: "Crear cuenta",
+  title: "Create account",
 };
 
 export default function RegisterPage() {
   return (
     <AuthCard
-      title="Crear cuenta"
-      description="Completa tus datos para registrarte."
+      title="Create account"
+      description="Complete your details to register."
       footer={
         <>
-          ¿Ya tienes cuenta? <AuthLink href="/auth/login" label="Inicia sesión" />
+          Already have an account?{" "}
+          <AuthLink href="/auth/login" label="Log in" />
         </>
       }
     >

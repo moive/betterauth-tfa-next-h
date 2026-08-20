@@ -6,7 +6,7 @@ export function AuthDivider() {
       </div>
       <div className="relative flex justify-center text-xs uppercase tracking-wide">
         <span className="bg-white px-3 text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
-          o continúa con email
+          or continue with email
         </span>
       </div>
     </div>

@@ -1,30 +1,30 @@
-import { StatCard } from './components/stat-card';
-import { UserEmailInformation } from './components/user-email-information';
+import { StatCard } from "./components/stat-card";
+import { UserEmailInformation } from "./components/user-email-information";
 
 const recentActivity = [
   {
-    id: '1',
-    action: 'Nuevo registro',
-    detail: 'usuario@ejemplo.com',
-    time: 'Hace 5 min',
+    id: "1",
+    action: "New User",
+    detail: "usuario@ejemplo.com",
+    time: "5 min ago",
   },
   {
-    id: '2',
-    action: 'Inicio de sesión',
-    detail: 'admin@ejemplo.com',
-    time: 'Hace 12 min',
+    id: "2",
+    action: "Login",
+    detail: "admin@ejemplo.com",
+    time: "12 min ago",
   },
   {
-    id: '3',
-    action: 'Sesión cerrada',
-    detail: 'invitado@ejemplo.com',
-    time: 'Hace 1 h',
+    id: "3",
+    action: "Logout",
+    detail: "invitado@ejemplo.com",
+    time: "1 h ago",
   },
   {
-    id: '4',
-    action: 'Contraseña actualizada',
-    detail: 'demo@ejemplo.com',
-    time: 'Hace 3 h',
+    id: "4",
+    action: "Password updated",
+    detail: "demo@ejemplo.com",
+    time: "3 h ago",
   },
 ];
 
@@ -35,11 +35,11 @@ export default function DashboardPage() {
         <div className="flex items-start justify-between gap-8">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Resumen
+              Summary
             </h1>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Vista general de la aplicación. Los datos son de ejemplo para
-              practicar el diseño.
+              General view of the application. The data is an example to
+              practice the design.
             </p>
           </div>
 
@@ -50,17 +50,13 @@ export default function DashboardPage() {
 
       <main className="flex-1 space-y-8 p-8">
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatCard label="Usuarios" value="128" hint="+12 esta semana" />
+          <StatCard label="Users" value="128" hint="+12 this week" />
+          <StatCard label="Active Sessions" value="24" hint="Last 24 h" />
+          <StatCard label="New Users" value="7" hint="Since midnight" />
           <StatCard
-            label="Sesiones activas"
-            value="24"
-            hint="En las últimas 24 h"
-          />
-          <StatCard label="Registros hoy" value="7" hint="Desde medianoche" />
-          <StatCard
-            label="Proveedores OAuth"
+            label="OAuth Providers"
             value="2"
-            hint="Google y GitHub"
+            hint="Google and GitHub"
           />
         </section>
 
@@ -69,7 +65,7 @@ export default function DashboardPage() {
             <div className="rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
               <div className="border-b border-zinc-200 px-6 py-4 dark:border-zinc-800">
                 <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-                  Actividad para: TEST_USER
+                  Activity for: TEST_USER
                 </h2>
               </div>
               <ul className="divide-y divide-zinc-100 dark:divide-zinc-800">
@@ -97,23 +93,23 @@ export default function DashboardPage() {
 
           <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
             <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">
-              Estado del sistema
+              System Status
             </h2>
             <ul className="mt-4 space-y-4">
               <li className="flex items-center justify-between text-sm">
                 <span className="text-zinc-600 dark:text-zinc-400">
-                  API de auth
+                  Auth API
                 </span>
                 <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  Operativo
+                  Operational
                 </span>
               </li>
               <li className="flex items-center justify-between text-sm">
                 <span className="text-zinc-600 dark:text-zinc-400">
-                  Base de datos
+                  Database
                 </span>
                 <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  Conectada
+                  Connected
                 </span>
               </li>
               <li className="flex items-center justify-between text-sm">
@@ -121,13 +117,13 @@ export default function DashboardPage() {
                   Better Auth
                 </span>
                 <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                  En configuración
+                  In Configuration
                 </span>
               </li>
             </ul>
             <p className="mt-6 text-xs leading-relaxed text-zinc-500">
-              Cuando integres Better Auth, puedes reemplazar estos valores con
-              datos reales de sesión y usuario.
+              When you integrate Better Auth, you can replace these values with
+              real session and user data.
             </p>
           </div>
         </section>

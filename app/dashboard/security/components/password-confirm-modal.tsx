@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect, useId, useRef, type FormEvent } from 'react';
+import { useEffect, useId, useRef, type FormEvent } from "react";
 
 type PasswordConfirmModalProps = {
   isOpen: boolean;
@@ -15,9 +15,9 @@ export function PasswordConfirmModal({
   isOpen,
   onClose,
   onConfirm,
-  title = 'Confirma tu contraseña',
-  description = 'Por seguridad, introduce tu contraseña actual antes de continuar.',
-  confirmLabel = 'Continuar',
+  title = "Confirm Password",
+  description = "For security, enter your current password before continuing.",
+  confirmLabel = "Continue",
 }: PasswordConfirmModalProps) {
   const titleId = useId();
   const descriptionId = useId();
@@ -31,17 +31,17 @@ export function PasswordConfirmModal({
     passwordInputRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         onClose();
       }
     }
 
-    document.addEventListener('keydown', handleKeyDown);
-    document.body.style.overflow = 'hidden';
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
 
@@ -53,9 +53,9 @@ export function PasswordConfirmModal({
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
-    const password = formData.get('password');
+    const password = formData.get("password");
 
-    if (typeof password !== 'string' || !password) {
+    if (typeof password !== "string" || !password) {
       return;
     }
 
@@ -66,7 +66,7 @@ export function PasswordConfirmModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <button
         type="button"
-        aria-label="Cerrar modal"
+        aria-label="Close modal"
         onClick={onClose}
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
       />
@@ -81,7 +81,7 @@ export function PasswordConfirmModal({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Cerrar"
+          aria-label="Close"
           className="absolute right-4 top-4 rounded-lg p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
         >
           <CloseIcon />
@@ -108,7 +108,7 @@ export function PasswordConfirmModal({
               htmlFor="confirm-password"
               className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
-              Contraseña
+              Password
             </label>
             <input
               ref={passwordInputRef}
@@ -117,7 +117,7 @@ export function PasswordConfirmModal({
               type="password"
               autoComplete="current-password"
               required
-              placeholder="Introduce tu contraseña"
+              placeholder="Enter your password"
               className="h-11 rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:placeholder:text-zinc-500 dark:focus:border-zinc-400 dark:focus:ring-zinc-400/10"
             />
           </div>
@@ -128,7 +128,7 @@ export function PasswordConfirmModal({
               onClick={onClose}
               className="h-11 rounded-lg border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
             >
-              Cancelar
+              Cancel
             </button>
             <button
               type="submit"
@@ -154,7 +154,11 @@ function CloseIcon() {
       className="h-5 w-5"
       aria-hidden
     >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6 18 18 6M6 6l12 12"
+      />
     </svg>
   );
 }
