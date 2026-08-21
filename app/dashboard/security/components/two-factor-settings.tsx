@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+
 import { PasswordConfirmModal } from "./password-confirm-modal";
 import { TwoFactorSetup } from "./two-factor-setup";
 
@@ -32,8 +35,9 @@ const MOCK_SETUP_DATA: SetupData = {
 };
 
 export function TwoFactorSettings({
-  isEnabled = false,
+  isEnabled = true,
 }: TwoFactorSettingsProps) {
+  const router = useRouter();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [modalAction, setModalAction] = useState<"enable" | "disable">(
     "enable",
@@ -49,14 +53,35 @@ export function TwoFactorSettings({
     setShowPasswordModal(false);
   }
 
-  function handlePasswordConfirmed(_password: string) {
+  async function handlePasswordConfirmed(_password: string) {
     setShowPasswordModal(false);
     console.log({ _password });
 
     if (modalAction === "enable") {
-      // TODO: llamar al servidor con la contraseña y usar su respuesta
-      // setSetupData(MOCK_SETUP_DATA);
-      return;
+      const { data, error } = await authClient.twoFactor.enable({
+        password: _password, // required
+        method: "totp",
+        issuer: "BetterAuth App",
+      });
+
+      console.log({ data, error });
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+
+      if (data && data.method === "totp") {
+        const secretKey =
+          new URL(data.totpURI).searchParams.get("secret") ?? data.totpURI;
+
+        setSetupData({
+          totpUri: data.totpURI,
+          secretKey,
+          backupCodes: data.backupCodes,
+        });
+        return;
+      }
     }
 
     // TODO: desactivar 2FA
@@ -66,9 +91,21 @@ export function TwoFactorSettings({
     setSetupData(null);
   }
 
-  function handleCompleteSetup() {
-    // TODO: confirmar activación en el servidor
+  async function handleCompleteSetup(verificationCode: string) {
+    const { data, error } = await authClient.twoFactor.verifyTotp({
+      code: verificationCode, // required
+      trustDevice: false,
+    });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    console.log({ data, error });
+    alert("2FA enabled successfully");
+
     setSetupData(null);
+    router.refresh();
   }
 
   const modalCopy =
