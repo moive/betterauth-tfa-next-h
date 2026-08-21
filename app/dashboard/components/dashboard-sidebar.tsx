@@ -19,7 +19,8 @@ export function DashboardSidebar() {
   const handleSignOut = async () => {
     const { error } = await authClient.signOut();
     if (error) alert("Error signing out");
-    router.replace("/");
+    router.refresh();
+    // router.replace("/");
 
     /* await authClient.signOut({
       fetchOptions: {
