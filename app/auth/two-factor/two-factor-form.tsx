@@ -2,13 +2,28 @@
 
 import { useState, type SubmitEvent } from "react";
 import { OtpInput } from "../components/otp-input";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export function TwoFactorForm() {
   const [code, setCode] = useState("");
+  const router = useRouter();
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     console.log("Two factor code:", code);
+
+    const { data, error } = await authClient.twoFactor.verifyTotp({
+      code, // required
+      trustDevice: false,
+    });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    router.replace("/dashboard");
   }
 
   const isComplete = code.length === 6;
