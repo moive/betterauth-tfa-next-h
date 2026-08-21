@@ -51,10 +51,11 @@ export function TwoFactorSettings({
 
   function handlePasswordConfirmed(_password: string) {
     setShowPasswordModal(false);
+    console.log({ _password });
 
     if (modalAction === "enable") {
       // TODO: llamar al servidor con la contraseña y usar su respuesta
-      setSetupData(MOCK_SETUP_DATA);
+      // setSetupData(MOCK_SETUP_DATA);
       return;
     }
 

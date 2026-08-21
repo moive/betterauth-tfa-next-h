@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { twoFactor } from "better-auth/plugins";
 import { Pool } from "pg";
 import { env } from "@/config/env";
 
@@ -10,10 +11,9 @@ const {
   GOOGLE_CLIENT_SECRET,
 } = env;
 
-
 export const auth = betterAuth({
   // Plugins
-  plugins: [],
+  plugins: [twoFactor()],
 
   // Database
   database: new Pool({
