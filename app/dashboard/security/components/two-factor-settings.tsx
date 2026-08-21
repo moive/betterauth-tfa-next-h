@@ -84,7 +84,20 @@ export function TwoFactorSettings({
       }
     }
 
-    // TODO: desactivar 2FA
+    const { data, error } = await authClient.twoFactor.disable({
+      password: _password,
+    });
+
+    console.log({ data });
+
+    if (error) {
+      alert("2FA Failed to disable");
+      return;
+    }
+
+    alert("2FA disabled successfully");
+    setSetupData(null);
+    router.refresh();
   }
 
   function handleCancelSetup() {
@@ -163,7 +176,7 @@ export function TwoFactorSettings({
           <button
             type="button"
             onClick={() => handleOpenPasswordModal("enable")}
-            className="mt-6 h-11 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="mt-6 h-11 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-200 cursor-pointer"
           >
             Enable two-factor authentication
           </button>
@@ -176,7 +189,7 @@ export function TwoFactorSettings({
           <button
             type="button"
             onClick={() => handleOpenPasswordModal("disable")}
-            className="mt-4 h-11 rounded-lg border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            className="mt-4 h-11 rounded-lg border border-zinc-300 px-5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900 cursor-pointer"
           >
             Disable two-factor authentication
           </button>
