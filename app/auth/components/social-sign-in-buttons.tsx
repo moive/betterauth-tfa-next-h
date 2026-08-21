@@ -1,3 +1,5 @@
+import { authClient } from "@/lib/auth-client";
+
 function GoogleIcon() {
   return (
     <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -34,16 +36,41 @@ function GitHubIcon() {
 }
 
 const socialButtonClassName =
-  "flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 bg-white text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800";
+  "flex h-11 w-full items-center justify-center gap-3 rounded-lg border border-zinc-300 bg-white text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800 cursor-pointer";
 
 export function SocialSignInButtons() {
+  const handleGoogleSignIn = async () => {
+    const { data, error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard",
+    });
+
+    console.log(JSON.stringify({ data, error }, null, 2));
+  };
+  const handleGithubSignIn = async () => {
+    const { data, error } = await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/dashboard",
+    });
+
+    console.log(JSON.stringify({ data, error }, null, 2));
+  };
+
   return (
     <div className="flex flex-col gap-3">
-      <button type="button" className={socialButtonClassName}>
+      <button
+        type="button"
+        onClick={handleGoogleSignIn}
+        className={socialButtonClassName}
+      >
         <GoogleIcon />
         Continue with Google
       </button>
-      <button type="button" className={socialButtonClassName}>
+      <button
+        type="button"
+        onClick={handleGithubSignIn}
+        className={socialButtonClassName}
+      >
         <GitHubIcon />
         Continue with GitHub
       </button>
